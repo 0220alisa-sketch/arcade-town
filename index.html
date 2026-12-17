@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <!-- 讓手機版面正確縮放，並禁止雙擊放大 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D 小鎮與電玩店冒險</title>
+
+  <!-- 引入外部樣式表 -->
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- 設定 importmap：告訴瀏覽器 "three" 指向本地的 lib/three.module.js，不使用 CDN -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D 畫面容器 -->
+  <div id="canvas-container"></div>
+
+  <!-- 互動提示文字 -->
+  <div id="prompt">按 E 開門</div>
+
+  <!-- 闖關完成橫幅 -->
+  <div id="banner">闖關完成！得分 0 / 3</div>
+
+  <!-- 轉場黑幕 -->
+  <div id="fade-overlay"></div>
+
+  <!-- p5.js 遊戲 iframe（進店時載入 game/index.html） -->
+  <iframe id="game-frame" title="電玩店遊戲"></iframe>
+
+  <!-- 手機虛擬按鍵 -->
+  <div id="mobile-controls">
+    <div id="dpad">
+      <div id="btn-up" class="dir-btn">↑</div>
+      <div id="btn-down" class="dir-btn">↓</div>
+      <div id="btn-left" class="dir-btn">←</div>
+      <div id="btn-right" class="dir-btn">→</div>
+    </div>
+    <div id="btn-action">E</div>
+  </div>
+
+  <!-- 引入獨立的 main.js（使用 ES module） -->
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

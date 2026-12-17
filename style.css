@@ -1,0 +1,176 @@
+/* 讓網頁全螢幕顯示，並禁止選取文字與雙擊放大干擾操作 */
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #87ceeb; /* 天空藍底色 */
+  font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+}
+
+/* 3D 畫布填滿整個視窗 */
+#canvas-container {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* 互動提示文字：電腦版放在畫面下方中央 */
+#prompt {
+  position: fixed;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(20, 20, 35, 0.85);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  border: 2px solid #ff4db8;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  z-index: 10;
+  display: none; /* 靠近電玩店門口才顯示 */
+  white-space: nowrap;
+}
+
+/* 闖關完成橫幅：顯示在畫面上方中央 */
+#banner {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #6a0dad, #ff1493);
+  color: #fff;
+  padding: 14px 32px;
+  border-radius: 16px;
+  font-size: 22px;
+  font-weight: bold;
+  border: 3px solid #ffe066;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  z-index: 20;
+  display: none;
+  white-space: nowrap;
+}
+
+/* 進店與出店的黑色轉場遮罩 */
+#fade-overlay {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+  z-index: 30;
+}
+
+/* p5.js 遊戲的全螢幕 iframe */
+#game-frame {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: none; /* 進店後才顯示 */
+  z-index: 40;
+  background: #000;
+}
+
+/* 手機虛擬按鍵容器（預設隱藏，手機或觸控螢幕才顯示） */
+#mobile-controls {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none; /* 讓中間畫面可以正常接收觸控/滑鼠事件 */
+  z-index: 15;
+}
+
+/* 左下角方向鍵區域 */
+#dpad {
+  position: fixed;
+  left: 20px;
+  bottom: 24px;
+  width: 160px;
+  height: 160px;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.dir-btn {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  color: #fff;
+  font-size: 22px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(4px);
+}
+
+.dir-btn:active,
+.dir-btn.active {
+  background: rgba(255, 77, 184, 0.75);
+}
+
+#btn-up    { top: 0;    left: 54px; }
+#btn-down  { bottom: 0; left: 54px; }
+#btn-left  { top: 54px; left: 0;    }
+#btn-right { top: 54px; right: 0;   }
+
+/* 右下角圓形「E」按鈕 */
+#btn-action {
+  position: fixed;
+  right: 28px;
+  bottom: 52px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(255, 77, 184, 0.75);
+  border: 3px solid #fff;
+  color: #fff;
+  font-size: 28px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  touch-action: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+#btn-action:active {
+  transform: scale(0.92);
+  background: rgba(255, 20, 147, 0.95);
+}
+
+/* 手機版面（螢幕寬度小於 820px 或觸控裝置）調整 */
+@media (max-width: 820px), (pointer: coarse) {
+  #mobile-controls {
+    display: block;
+  }
+
+  /* 手機時提示文字改放在畫面上方，避免被方向鍵或 E 按鈕擋住 */
+  #prompt {
+    bottom: auto;
+    top: 20px;
+    font-size: 16px;
+    padding: 10px 20px;
+  }
+}
